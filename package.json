@@ -1,0 +1,16 @@
+{
+  "name": "kung-fu-panda-leyendas-del-valle",
+  "version": "1.0.0",
+  "description": "Juego de peleas 2D en WebGL ambientado en el universo de Kung Fu Panda (proyecto académico, arquitectura MVC).",
+  "private": true,
+  "scripts": {
+    "verificar": "tsc",
+    "build": "tsc && esbuild src/main.ts --bundle --format=iife --target=es2020 --sourcemap --outfile=dist/juego.js",
+    "watch": "esbuild src/main.ts --bundle --format=iife --target=es2020 --sourcemap --outfile=dist/juego.js --watch",
+    "start": "npx --yes http-server . -p 8080 -c-1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "typescript": "^6.0.0"
+  }
+}

@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Jugador 1" as J1
+actor "Jugador 2\n(invitado local)" as J2
+
+rectangle "Universo Kung Fu Panda - Sistema" {
+  usecase "Iniciar Sesión" as UC_Login
+  usecase "Configurar Opciones\n(volumen y controles)" as UC_Config
+  usecase "Gestionar Accesorios\n(comprar y equipar)" as UC_Accesorios
+  usecase "Jugar Modo Historia\n(como Po)" as UC_Historia
+  usecase "Jugar Combate Local\n(2 jugadores)" as UC_Combate
+}
+
+J1 --> UC_Login
+J1 --> UC_Config
+J1 --> UC_Accesorios
+J1 --> UC_Historia
+J1 --> UC_Combate
+J2 --> UC_Combate
+
+note right of UC_Accesorios
+  Precondición: sesión iniciada.
+  Se compra con las monedas
+  ganadas en las partidas.
+end note
+
+note right of UC_Historia
+  Incluye seleccionar capítulo
+  y enfrentar enemigos.
+end note
+
+note right of UC_Combate
+  Incluye elegir personaje
+  y escenario. El Jugador 2
+  no necesita cuenta.
+end note
+@enduml

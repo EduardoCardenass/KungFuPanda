@@ -1,0 +1,159 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+title Diagrama de Clases - Modelo
+
+' ===== Enumeraciones =====
+enum EstadoPartida {
+  EN_ESPERA
+  EN_PROGRESO
+  PAUSADA
+  FINALIZADA
+}
+
+enum TipoAccesorio {
+  SKIN
+  TITULO
+}
+
+enum NivelDificultad {
+  FACIL
+  MEDIO
+  DIFICIL
+  JEFE
+}
+
+' ===== Interfaces =====
+interface Combatiente {
+  + atacar(objetivo: Combatiente): void
+  + recibirDano(cantidad: int): void
+  + estaDerrotado(): boolean
+}
+
+interface Movible {
+  + mover(direccion: int): void
+  + saltar(): void
+}
+
+' ===== Modos de juego =====
+abstract class ModoJuego {
+  # estado: EstadoPartida
+  + {abstract} iniciarPartida(): void
+  + pausarJuego(): void
+  + reanudarJuego(): void
+  + finalizarPartida(): void
+  # {abstract} verificarFinDePartida(): boolean
+}
+
+class ModoHistoria {
+  - capituloActual: int
+  + iniciarPartida(): void
+  + cargarCapitulo(numero: int): void
+  + siguienteEnemigo(): Enemigo
+  + guardarProgreso(): void
+  # verificarFinDePartida(): boolean
+}
+
+class ModoCombate {
+  - duracionRonda: int
+  - rondasParaGanar: int
+  - rondaActual: int
+  - victoriasJugador1: int
+  - victoriasJugador2: int
+  + iniciarPartida(): void
+  + iniciarRonda(): void
+  + verificarGanadorRonda(): PersonajeJugable
+  # verificarFinDePartida(): boolean
+}
+
+' ===== Personajes =====
+abstract class Personaje {
+  # idPersonaje: int
+  # nombre: String
+  # saludBase: int
+  # saludActual: int
+  # fuerza: float
+  # velocidad: float
+  + atacar(objetivo: Combatiente): void
+  + recibirDano(cantidad: int): void
+  + estaDerrotado(): boolean
+  + mover(direccion: int): void
+  + saltar(): void
+  + {abstract} ejecutarAtaqueEspecial(objetivo: Combatiente): void
+}
+
+class PersonajeJugable {
+  - estiloKungFu: String
+  - energiaChi: int
+  + ejecutarAtaqueEspecial(objetivo: Combatiente): void
+  + bloquear(): void
+}
+
+class Enemigo {
+  - dificultad: NivelDificultad
+  - recompensaMonedas: int
+  + ejecutarAtaqueEspecial(objetivo: Combatiente): void
+  + decidirAccion(objetivo: Personaje, dt: float): ComandoLuchador
+}
+
+class Escenario {
+  - idEscenario: int
+  - nombre: String
+  - tema: String
+  - anchoMundo: float
+}
+
+' ===== Cuenta y progreso =====
+class Usuario {
+  - idUsuario: int
+  - username: String
+  - contrasenaHash: String
+  + validarContrasena(contrasena: String): boolean
+}
+
+class PerfilJugador {
+  - monedas: int
+  - victorias: int
+  - derrotas: int
+  - experiencia: int
+  - capituloMaximo: int
+  - skinEquipada: AccesorioTienda
+  - tituloEquipado: AccesorioTienda
+  + agregarMonedas(cantidad: int): void
+  + gastarMonedas(cantidad: int): boolean
+  + adquirirAccesorio(accesorio: AccesorioTienda): void
+  + equiparAccesorio(accesorio: AccesorioTienda): boolean
+  + registrarResultado(victoria: boolean): void
+}
+
+class AccesorioTienda {
+  - idAccesorio: int
+  - nombre: String
+  - precio: int
+  - tipo: TipoAccesorio
+  - descripcion: String
+  - valor: String
+}
+
+' ===== Herencia e implementación =====
+Combatiente <|.. Personaje
+Movible <|.. Personaje
+Personaje <|-- PersonajeJugable
+Personaje <|-- Enemigo
+ModoJuego <|-- ModoHistoria
+ModoJuego <|-- ModoCombate
+
+' ===== Asociaciones =====
+ModoJuego "*" o-- "1" Escenario : se juega en
+ModoHistoria "1" o-- "1" PersonajeJugable : protagonista (Po)
+ModoHistoria "1" o-- "1..*" Enemigo : enfrenta
+ModoCombate "1" o-- "2" PersonajeJugable : luchadores
+ModoJuego "*" --> "1" PerfilJugador : registra resultado
+Usuario "1" *-- "1" PerfilJugador : posee
+PerfilJugador "*" o-- "*" AccesorioTienda : adquiridos
+
+' ===== Uso de enumeraciones =====
+ModoJuego ..> EstadoPartida
+Enemigo ..> NivelDificultad
+AccesorioTienda ..> TipoAccesorio
+@enduml
