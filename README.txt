@@ -5,8 +5,8 @@
 
 ENLACES
 -------
-Repositorio en GitHub : https://github.com/USUARIO/kung-fu-panda-leyendas   (cambiar)
-Juego desplegado      : https://USUARIO.github.io/kung-fu-panda-leyendas/   (cambiar)
+Repositorio en GitHub : https://github.com/EduardoCardenass/KungFuPanda
+Juego desplegado      : https://eduardocardenass.github.io/KungFuPanda/
 
 DESCRIPCIÓN
 -----------
